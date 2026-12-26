@@ -109,13 +109,12 @@ function MainApp() {
       )}
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        {health && health.dataset_loaded === false && (
+        {health && health.status === "ok" && health.dataset_loaded === false && (
           <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
             <div>
-              <strong>Official dataset not imported yet.</strong> Place <code>twiggy_genie_v1.zip</code> in the
-              project root (<code>d:\Online_food\</code>) and run{" "}
-              <code>python backend/app/seed/import_dataset.py</code>. No fake restaurant or dish data is shown.
+              <strong>Official dataset not imported yet.</strong> Run{" "}
+              <code>python backend/app/seed/import_dataset.py</code>.
             </div>
           </div>
         )}
