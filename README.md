@@ -12,7 +12,7 @@ Twiggy Genie consists of three integrated components sharing one relational data
 
 > **Important:** Per the strict dataset integrity rules, this repository contains **no fabricated restaurant or dish data**.
 
-1. Place `twiggy_genie_v1.zip` in the project root (`d:\Online_food\twiggy_genie_v1.zip`) or extract it into `d:\Online_food\data\original\`.
+1. Place `twiggy_genie_v1.zip` in the project root (`\Online_food\twiggy_genie_v1.zip`) or extract it into `\Online_food\data\original\`.
 2. Run the idempotent importer and validator:
    ```powershell
    python backend/app/seed/import_dataset.py
