@@ -130,10 +130,14 @@ def create_mcp_server_and_app():
     """Return (mcp_server, auth_protected_asgi_app) ready to mount at /mcp with lifespan."""
     mcp = build_mcp_server()
     try:
+        from mcp.server.transport_security import TransportSecuritySettings
+
+        ts = TransportSecuritySettings(enable_dns_rebinding_protection=False)
         sub_app = mcp.streamable_http_app(
             streamable_http_path="/",
             stateless_http=True,
             json_response=True,
+            transport_security=ts,
         )
     except TypeError:
         # mcp 1.x fallback
